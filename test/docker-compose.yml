@@ -1,0 +1,36 @@
+# =====================================================================
+# test/docker-compose.yml —— WAF 本地测试环境
+#   gateway : 挂载整个 bxwaf 目录到 /usr/local/openresty/bxwaf，反代到 backend
+#   backend : 模拟 1Panel 里的 WordPress 容器（回显请求）
+#
+# 默认镜像贴近线上（1.27.1.2-5）。如需用 1Panel 同款镜像：
+#   OPENRESTY_IMAGE=1panel/openresty:1.27.1.2-5-1-focal ./run-tests.sh
+#
+# 用法见 run-tests.sh（一键启动 + 测试 + 拆除）
+# =====================================================================
+
+services:
+  backend:
+    image: ${OPENRESTY_IMAGE:-openresty/openresty:1.27.1.2-5-alpine}
+    container_name: waf-backend
+    volumes:
+      - ./backend.conf:/etc/nginx/backend.conf:ro
+    command: openresty -c /etc/nginx/backend.conf -g 'daemon off;'
+
+  gateway:
+    image: ${OPENRESTY_IMAGE:-openresty/openresty:1.27.1.2-5-alpine}
+    container_name: waf-gateway
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      # 整个 gateway 目录挂为容器内的 bxwaf（与最终线上部署路径一致）
+      - ../:/www/bxwaf:ro
+      # 固定测试配置覆盖部署配置；测试不会修改 data/conf/global.json。
+      - ./fixtures/global.json:/www/bxwaf/data/conf/global.json:ro
+      - ./fixtures/sites:/www/bxwaf/data/sites:ro
+      # 日志可写（容器 /var/log/nginx -> 宿主 test/logs，对应线上 ./log）
+      - ./logs:/var/log/nginx
+      - ./gateway.conf:/etc/nginx/test.conf:ro
+    command: openresty -p /usr/local/openresty -c /etc/nginx/test.conf -g 'daemon off;'

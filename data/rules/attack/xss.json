@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "rules": [
+    { "id": "xss-001", "pattern": "<script[\\s>]", "category": "XSS", "remark": "<script", "enabled": true },
+    { "id": "xss-002", "pattern": "</script>", "category": "XSS", "remark": "</script>", "enabled": true },
+    { "id": "xss-003", "pattern": "javascript:", "category": "XSS", "remark": "javascript:", "enabled": true },
+    { "id": "xss-004", "pattern": "vbscript:", "category": "XSS", "remark": "vbscript:", "enabled": true },
+    { "id": "xss-005", "pattern": "on(?:error|load|mouseover|click|focus|submit)\\s*=", "category": "XSS", "remark": "事件处理器", "enabled": true },
+    { "id": "xss-006", "pattern": "document\\.cookie", "category": "XSS", "remark": "document.cookie", "enabled": true },
+    { "id": "xss-007", "pattern": "document\\.write", "category": "XSS", "remark": "document.write", "enabled": true },
+    { "id": "xss-008", "pattern": "<iframe[\\s>]", "category": "XSS", "remark": "<iframe", "enabled": true },
+    { "id": "xss-009", "pattern": "<svg[\\s/>]", "category": "XSS", "remark": "<svg", "enabled": true },
+    { "id": "xss-010", "pattern": "<img[^>]+onerror", "category": "XSS", "remark": "img onerror", "enabled": true },
+    { "id": "xss-011", "pattern": "eval\\s*\\(", "category": "XSS", "remark": "eval(", "enabled": true },
+    { "id": "xss-012", "pattern": "expression\\s*\\(", "category": "XSS", "remark": "expression(", "enabled": true },
+    { "id": "xss-013", "pattern": "fromcharcode", "category": "XSS", "remark": "fromCharCode", "enabled": true },
+    { "id": "xss-014", "pattern": "String\\.fromCharCode", "category": "XSS", "remark": "String.fromCharCode", "enabled": true }
+  ]
+}

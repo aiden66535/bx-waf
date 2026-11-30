@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "rules": [
+    { "id": "arg-001", "pattern": "(?:eval|assert|system|exec|shell_exec|passthru|popen|proc_open|pcntl_exec)\\s*\\(", "category": "命令执行", "remark": "危险函数调用", "enabled": true },
+    { "id": "arg-002", "pattern": "(?:phpinfo|base64_decode|file_get_contents|file_put_contents|call_user_func|call_user_func_array|create_function|fwrite|fputs)\\s*\\(", "category": "一句话木马", "remark": "木马/回调函数", "enabled": true },
+    { "id": "arg-003", "pattern": "(?:invokefunction|call_user_func_array|\\\\think\\\\)", "category": "框架漏洞", "remark": "ThinkPHP 利用", "enabled": true },
+    { "id": "arg-004", "pattern": "\\$\\{jndi:(?:ldap|ldaps|rmi|dns|iiop|nis|corba|http)", "category": "Log4j", "remark": "jndi 注入", "enabled": true },
+    { "id": "arg-005", "pattern": "j\\S*ndi\\S*:\\S*(?:dap|dns|mi)", "category": "Log4j", "remark": "jndi 变形绕过", "enabled": true },
+    { "id": "arg-006", "pattern": "(?:etc\\/\\W*passwd|\\/etc\\/shadow|win\\.ini|boot\\.ini)", "category": "目录穿越", "remark": "读取敏感系统文件", "enabled": true },
+    { "id": "arg-007", "pattern": "(?:\\.\\.[\\/\\\\]|%2e%2e[%2f%5c])", "category": "目录穿越", "remark": "路径穿越", "enabled": true },
+    { "id": "arg-008", "pattern": "\\.(?:htaccess|bash_history|mysql_history|ssh|git|svn|env|user\\.ini|DS_Store)(?:$|[\\/?])", "category": "敏感文件", "remark": "配置/历史文件探测", "enabled": true },
+    { "id": "arg-009", "pattern": "(?:WEB-INF\\/web\\.xml|wlwmanifest\\.xml|boaform\\/admin)", "category": "敏感路径", "remark": "应用敏感文件", "enabled": true },
+    { "id": "arg-010", "pattern": "<\\?php|<\\?=|<%[^>]*%>", "category": "代码注入", "remark": "脚本标签注入", "enabled": true },
+    { "id": "arg-011", "pattern": "(?:window|globalThis|self|top|this|parent)\\[[\"']", "category": "XSS", "remark": "js 对象访问绕过", "enabled": true }
+  ]
+}

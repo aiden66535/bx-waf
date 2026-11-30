@@ -1,0 +1,138 @@
+{
+  "enabled": true,
+  "rules": [
+    {
+      "id": "sql-001",
+      "pattern": "union[\\s\\S]{0,20}select",
+      "category": "SQL注入",
+      "remark": "union select",
+      "enabled": true
+    },
+    {
+      "id": "sql-002",
+      "pattern": "select[\\s\\S]{0,40}from",
+      "category": "SQL注入",
+      "remark": "select from",
+      "enabled": true
+    },
+    {
+      "id": "sql-003",
+      "pattern": "insert\\s+into",
+      "category": "SQL注入",
+      "remark": "insert into",
+      "enabled": true
+    },
+    {
+      "id": "sql-004",
+      "pattern": "update\\s+\\w+\\s+set",
+      "category": "SQL注入",
+      "remark": "update set",
+      "enabled": true
+    },
+    {
+      "id": "sql-005",
+      "pattern": "delete\\s+from",
+      "category": "SQL注入",
+      "remark": "delete from",
+      "enabled": true
+    },
+    {
+      "id": "sql-006",
+      "pattern": "drop\\s+table",
+      "category": "SQL注入",
+      "remark": "drop table",
+      "enabled": true
+    },
+    {
+      "id": "sql-007",
+      "pattern": "\\bsleep\\s*\\(",
+      "category": "SQL注入",
+      "remark": "sleep(",
+      "enabled": true
+    },
+    {
+      "id": "sql-008",
+      "pattern": "\\bbenchmark\\s*\\(",
+      "category": "SQL注入",
+      "remark": "benchmark(",
+      "enabled": true
+    },
+    {
+      "id": "sql-009",
+      "pattern": "load_file\\s*\\(",
+      "category": "SQL注入",
+      "remark": "load_file(",
+      "enabled": true
+    },
+    {
+      "id": "sql-010",
+      "pattern": "into\\s+(?:out|dump)file",
+      "category": "SQL注入",
+      "remark": "outfile",
+      "enabled": true
+    },
+    {
+      "id": "sql-011",
+      "pattern": "information_schema",
+      "category": "SQL注入",
+      "remark": "information_schema",
+      "enabled": true
+    },
+    {
+      "id": "sql-012",
+      "pattern": "updatexml\\s*\\(",
+      "category": "SQL注入",
+      "remark": "updatexml(",
+      "enabled": true
+    },
+    {
+      "id": "sql-013",
+      "pattern": "extractvalue\\s*\\(",
+      "category": "SQL注入",
+      "remark": "extractvalue(",
+      "enabled": true
+    },
+    {
+      "id": "sql-014",
+      "pattern": "\\bconcat\\s*\\(\\s*0x",
+      "category": "SQL注入",
+      "remark": "concat(0x",
+      "enabled": true
+    },
+    {
+      "id": "sql-015",
+      "pattern": "base64_decode\\s*\\(",
+      "category": "SQL注入",
+      "remark": "base64_decode(",
+      "enabled": true
+    },
+    {
+      "id": "sql-016",
+      "pattern": "\\bor\\b\\s+\\d+\\s*=\\s*\\d+",
+      "category": "SQL注入",
+      "remark": "or 1=1",
+      "enabled": true
+    },
+    {
+      "id": "sql-017",
+      "pattern": "'\\s*or\\s*'",
+      "category": "SQL注入",
+      "remark": "' or '",
+      "enabled": true
+    },
+    {
+      "id": "sql-018",
+      "pattern": "--\\s",
+      "category": "SQL注入",
+      "remark": "-- 注释（易误伤正文，默认关）",
+      "enabled": false
+    },
+    {
+      "id": "sql-019",
+      "pattern": "/\\*.*\\*/",
+      "category": "SQL注入",
+      "remark": "/* */ 注释（易误伤正文，默认关）",
+      "enabled": false
+    }
+  ]
+}

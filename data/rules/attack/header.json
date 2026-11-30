@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "rules": [
+    { "id": "hdr-001", "pattern": "\\$\\{jndi:(?:ldap|ldaps|rmi|dns|iiop)", "category": "Log4j", "remark": "请求头 jndi 注入", "enabled": true },
+    { "id": "hdr-002", "pattern": "j\\S*ndi\\S*:\\S*(?:dap|dns|mi)", "category": "Log4j", "remark": "请求头 jndi 变形", "enabled": true },
+    { "id": "hdr-003", "pattern": "(?:TomcatBypass|\\bCommand\\b\\s*=)", "category": "应用漏洞", "remark": "Tomcat/命令注入", "enabled": true },
+    { "id": "hdr-004", "pattern": "(?:acunetix|netsparker|appscan|nuclei|nessus|openvas|w3af|arachni)", "category": "扫描器", "remark": "请求头扫描特征", "enabled": true }
+  ]
+}

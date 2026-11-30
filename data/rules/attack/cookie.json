@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "rules": [
+    { "id": "ck-001", "pattern": "(?:acunetix|netsparker|customcookie|acunetixcookie)", "category": "扫描器", "remark": "Cookie 扫描特征", "enabled": true },
+    { "id": "ck-002", "pattern": "\\$\\{jndi:", "category": "Log4j", "remark": "Cookie jndi 注入", "enabled": true }
+  ]
+}

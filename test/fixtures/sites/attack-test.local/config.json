@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "cc": {
+    "access": {"enabled": false},
+    "attack": {"enabled": true, "window": 30, "threshold": 2, "blockTime": 600}
+  }
+}

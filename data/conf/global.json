@@ -1,0 +1,125 @@
+{
+  "version": 10,
+  "enabled": true,
+  "denyStatus": 403,
+  "denyBody": "Forbidden",
+  "clientIp": {
+    "trustCloudflare": true,
+    "trustXff": true
+  },
+  "modules": {
+    "args": true,
+    "cookie": true,
+    "geoip": false,
+    "header": true,
+    "ratelimit": true,
+    "sqli": true,
+    "ua": true,
+    "wordpress": true,
+    "xss": true,
+    "pathlen": true,
+    "querylen": true
+  },
+  "ua": {
+    "blockScanner": true,
+    "blockTools": true,
+    "blockEmpty": false
+  },
+  "inspect": {
+    "scanUri": true,
+    "scanArgs": true,
+    "scanBody": true,
+    "bodyMaxSize": 262144,
+    "skipBodyPaths": [
+      "^/wp-admin/",
+      "^/wp-json/"
+    ]
+  },
+  "wordpress": {
+    "patterns": [
+      "/xmlrpc%.php",
+      "/wp%-config%.php",
+      "/%.env",
+      "/%.git",
+      "/composer%.json",
+      "/composer%.lock",
+      "/phpmyadmin",
+      "/adminer",
+      "/wp%-config%.php~",
+      "/wp%-config%.bak"
+    ],
+    "allow": []
+  },
+  "ratelimit": {
+    "rules": [
+      {
+        "name": "wp-login",
+        "pattern": "/wp-login\\.php",
+        "limit": 10,
+        "window": 60,
+        "methods": {
+          "POST": true
+        }
+      },
+      {
+        "name": "wp-admin",
+        "pattern": "/wp-admin",
+        "limit": 120,
+        "window": 60
+      },
+      {
+        "name": "xmlrpc",
+        "pattern": "/xmlrpc\\.php",
+        "limit": 5,
+        "window": 60
+      },
+      {
+        "name": "search",
+        "pattern": "[\\?&]s=",
+        "limit": 30,
+        "window": 60
+      },
+      {
+        "name": "register",
+        "pattern": "/wp-register\\.php|action=register",
+        "limit": 10,
+        "window": 60
+      }
+    ]
+  },
+  "cc": {
+    "access": {
+      "enabled": false,
+      "window": 60,
+      "threshold": 300,
+      "blockTime": 600,
+      "countStatic": true
+    },
+    "attack": {
+      "enabled": false,
+      "window": 60,
+      "threshold": 10,
+      "blockTime": 600
+    },
+    "notFound": {
+      "enabled": false,
+      "window": 60,
+      "threshold": 40,
+      "blockTime": 600,
+      "skipPaths": []
+    }
+  },
+  "geoip": {
+    "enabled": false,
+    "mode": "deny",
+    "list": [
+      "CN"
+    ]
+  },
+  "pathlen": {
+    "maxLen": 200
+  },
+  "querylen": {
+    "maxLen": 2048
+  }
+}

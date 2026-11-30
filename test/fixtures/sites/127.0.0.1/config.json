@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "modules": {},
+  "ratelimit": {
+    "rules": [{"name": "api-login", "pattern": "^/api/login(?:\\?|$)", "limit": 2, "window": 60, "methods": {"POST": true}}]
+  },
+  "rulesDisabled": []
+}
